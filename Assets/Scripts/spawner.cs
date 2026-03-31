@@ -2,12 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class spawner : MonoBehaviour
+public class Spawner : MonoBehaviour
 {
     public GameObject bombPrefab;
     public float delay = 2.0f;
-    public bool active = true;
-    public Vector2 delayRange = new Vector2(1, 2)
+    public bool active;
+    public Vector2 delayRange = new Vector2(1, 2);
 
     private Vector2 screenBounds;
 
@@ -24,6 +24,9 @@ public class spawner : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         if(active) {
+
+            float randomX = Random.Range(-screenBounds.x, screenBounds.x);
+            float spawnY = screenBounds.y + 1;
 
             Instantiate(bombPrefab, new Vector3(randomX, spawnY, 0), bombPrefab.transform.rotation);
             ResetDelay();
